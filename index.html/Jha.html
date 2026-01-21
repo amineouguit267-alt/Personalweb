@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Games Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      margin: 0;
+    }
+
+    header {
+      background: #1e293b;
+      padding: 20px;
+    }
+
+    section {
+      padding: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      background: #38bdf8;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    .game {
+      display: none;
+      margin-top: 20px;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    input {
+      padding: 8px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎮 My Mini Games Website</h1>
+  <p>Made with HTML, CSS & JavaScript</p>
+</header>
+
+<section>
+  <h2>🖼 Photo Section</h2>
+  <p>Put your image here:</p>
+  <img src="yourphoto.jpg" alt="Your Photo">
+  <!-- Replace "yourphoto.jpg" with your image file -->
+</section>
+
+<section>
+  <h2>🕹 Mini Games</h2>
+  <button onclick="showGame('clickGame')">Click Counter</button>
+  <button onclick="showGame('guessGame')">Guess the Number</button>
+
+  <!-- Click Game -->
+  <div id="clickGame" class="game">
+    <h3>Click Counter Game</h3>
+    <p>Clicks: <span id="clicks">0</span></p>
+    <button onclick="addClick()">Click Me</button>
+  </div>
+
+  <!-- Guess Game -->
+  <div id="guessGame" class="game">
+    <h3>Guess the Number (1–10)</h3>
+    <input type="number" id="guessInput">
+    <button onclick="checkGuess()">Guess</button>
+    <p id="guessResult"></p>
+  </div>
+</section>
+
+<script>
+  function showGame(gameId) {
+    document.querySelectorAll('.game').forEach(g => g.style.display = "none");
+    document.getElementById(gameId).style.display = "block";
+  }
+
+  // Click Game
+  let clicks = 0;
+  function addClick() {
+    clicks++;
+    document.getElementById("clicks").innerText = clicks;
+  }
+
+  // Guess Game
+  let secret = Math.floor(Math.random() * 10) + 1;
+  function checkGuess() {
+    let guess = document.getElementById("guessInput").value;
+    let result = document.getElementById("guessResult");
+
+    if (guess == secret) {
+      result.innerText = "🎉 Correct! New number generated.";
+      secret = Math.floor(Math.random() * 10) + 1;
+    } else {
+      result.innerText = "❌ Try again!";
+    }
+  }
+</script>
+
+</body>
+</html>
